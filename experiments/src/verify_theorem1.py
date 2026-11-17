@@ -1,7 +1,16 @@
-"""Theorem 1 verification (see proofs/theorem_1.md)."""
+"""Theorem 1 verification (see proofs/theorem_1.md).
+
+Part 1 (finite exact check): all (s, t) with 2 <= s, t and st <= 54 are
+checked with exact rational arithmetic; we print the outcome and assert
+U_mu < U_d.
+Part 2 (float regression scan): for st >= 55 the analytic argument of
+proofs/theorem_1.md applies; here we additionally scan a window with float64
+to flag any surprise. This is NOT part of the proof and NOT arbitrary precision.
+"""
 import sys
 sys.path.insert(0, 'experiments/src')
 import forests as F
+import math
 
 if __name__ == '__main__':
     failures = []
@@ -31,21 +40,19 @@ if __name__ == '__main__':
         else:
             assert um < ud
 
-    import mpmath as mp
-    mp.mp.prec = 80
-
+    # float64 regression scan of log ratio for st >= 55, s, t < 120
     def logratio(s, t):
         n = s * t
         r = s * (t - 1)
-        tau = mp.power(n, t - 2) * mp.power(r, t * (s - 1))
-        mu = r
-        um = tau * (mp.power(1 + 1 / mu, n) - mp.power(mu, -n))
-        log_ud = (n - r) * mp.log(r + 1)
+        log_tau = (t - 2) * math.log(n) + t * (s - 1) * math.log(r)
+        # log U_mu = log tau + log((1+1/mu)^n - mu^{-n}); compute directly
+        log_um = log_tau + math.log((1 + 1 / r) ** n - r ** (-n))
+        log_ud = (n - r) * math.log(r + 1)
         for i in range(2, r + 1):
-            log_ud += mp.log((mp.power(r + 1, 2) - 2 * (r - i + 1)) / (r + 1))
-        return mp.log(um) - log_ud
+            log_ud += math.log(((r + 1) ** 2 - 2 * (r - i + 1)) / (r + 1))
+        return log_um - log_ud
 
-    worst = mp.mpf('-inf')
+    worst = -math.inf
     argworst = None
     for s in range(2, 120):
         for t in range(2, 120):
@@ -55,5 +62,5 @@ if __name__ == '__main__':
             if v > worst:
                 worst = v
                 argworst = (s, t)
-    print('worst log ratio for st >= 55, s,t < 120:', worst, 'at', argworst)
+    print('worst log ratio for st >= 55, s,t < 120 (float64):', worst, 'at', argworst)
     assert worst < 0
