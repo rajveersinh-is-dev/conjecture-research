@@ -5,3 +5,4 @@ __pycache__/
 *.out
 *.pdf.reproof
 .DS_Store
+paper/main.pdf
