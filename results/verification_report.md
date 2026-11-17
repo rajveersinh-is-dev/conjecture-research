@@ -44,11 +44,19 @@ K_2: U_mu/U_d = 1.000000 equal
 K_3: U_mu/U_d = 1.000000 equal
 K_4: U_mu/U_d = 0.928571 U_mu<U_d
 ... (K_5 … K_20 all strict, ratio decreasing 0.847 → 0.321)
-worst log ratio for st >= 55, s,t < 120: -2.067603590889466376321 at (2, 28)
+worst log ratio for st >= 55, s,t < 120 (float64): -2.0676035908894335 at (2, 28)
 ```
 
-Part 2 (mpmath, 80 digits): worst log-ratio over the window 55 ≤ st, s,t < 120 is
+Part 2 (float64 regression scan): worst log-ratio over the window 55 ≤ st, s,t < 120 is
 −2.068 (at (2,28)) — no crossing; consistent with the analytic bound U_μ/U_d ≤ e⁴/(st).
+(An earlier 80-digit mpmath run gave the same value to 60 digits; the regression scan is a
+sanity check, not part of the proof — the proof's tail is analytic.)
+
+Supplement (full square, exact):
+```
+$ python experiments/src/full_grid.py
+pairs checked: 841 violations: []
+```
 
 ## 5. F(K_{3,b}) exact values
 

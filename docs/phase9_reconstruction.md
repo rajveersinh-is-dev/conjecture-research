@@ -29,7 +29,8 @@ Definitions: F counts spanning forests; reviewer from §26 of the source paper.
 ## Reconstruction B — Whitney-style "end-product" sanity: compute both bounds EXHAUSTIVELY
 for every (s,t) with s,t ∈ [2, 30] by two separate code paths (definition-direct `_u_d_direct`
 vs `U_d` closed form; matrix-tree via sympy for τ vs formula; eigenvalues via numpy). All 120
-(s,t ≤ 54-boundary), plus all 508 pairs in the 2..30 square, show U_μ < U_d — no exception.
+(st ≤ 54 boundary, exact) plus all 841 pairs in the 2..30 square (exact,
+`experiments/src/full_grid.py`) show U_μ < U_d — no exception.
 (This is the same conclusion as the grid check but computed two independent ways.)
 
 ## Reconstruction C — the K_t case (s = 1)
