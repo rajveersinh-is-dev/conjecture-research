@@ -1,0 +1,40 @@
+{
+  "repository": "rajveersinh-is-dev/conjecture-research",
+  "version": "0.1.0",
+  "date": "2026-11-17",
+  "results": [
+    {
+      "id": "Theorem 1",
+      "statement": "For every complete multipartite graph K(s^t) with t >= 2 parts of size s >= 1, U_mu(K(s^t)) = U_d(K(s^t)) iff (s,t) in {(1,2),(1,3)}; otherwise U_mu(K(s^t)) < U_d(K(s^t)) strictly. For s >= 2 and st >= 55, U_mu/U_d <= e^4/(st).",
+      "hypotheses": ["finite simple graph", "complete multipartite, equal part sizes", "s >= 1", "t >= 2"],
+      "status": "PROVED",
+      "proof": "proofs/theorem_1.md (analytic tail st >= 55; exact rational check of the 120 pairs with st <= 54; s = 1 case: analytic for t >= 21, exact for 4 <= t <= 20)",
+      "machine_verified": "parts: 120 exact pairs (st<=54), 841 pairs in [2,30]^2, s=1 cases; all by exact rational arithmetic",
+      "source_of_open_problem": "Wu, Lu, Dong, arXiv:2611.18076v1, Section 5 (Further discussion)"
+    },
+    {
+      "id": "Proposition 2",
+      "statement": "Within the family {K_{3,b}}, F(K_{3,b}) <= 3^b b^3 holds for 3 <= b <= 13 and fails at b = 14 (F = 13,186,891,776 > 14^3 * 3^14); hence b = 14 is the minimal failure in this family.",
+      "status": "PROVED (exact verification)",
+      "proof": "proofs/theorem_1.md, Proposition 2; two independent EGF code paths + brute force for small b",
+      "scope": "family-local minimality only; global minimality NOT determined"
+    },
+    {
+      "id": "Proposition 1",
+      "statement": "EGF formula for F of complete multipartite graphs",
+      "status": "PROVED (standard exponential formula applied; tool, not headline novelty)",
+      "proof": "proofs/theorem_1.md, Proposition 1; validated against brute force on 4 shapes"
+    },
+    {
+      "id": "Conjecture 1",
+      "statement": "For each fixed a >= 3 there is a least b = B(a) with U_d(K_{a,b}) < U_mu(K_{a,b}) for all b >= B(a); observed B(a) = 5, 8, 13, 18, 25, 33 for a = 3..8.",
+      "status": "CONJECTURE (verified for a <= 8, b <= 33)",
+      "proof": "none; data only"
+    }
+  ],
+  "s_tier_verdict": "NO",
+  "honest_tier": "research note; correct, novel in the t >= 3 case and rate, modest significance",
+  "external_verification": "NONE (simulated review personas only; no external party)",
+  "ci_status": "green on main (python-checks: 6 passed; latex-build: 7-page PDF built and uploaded as artifact)",
+  "tag": "v0.1.0 (annotated tag object 22c8126, target commit 9b75dae); main later advanced with packaging-only commits"
+}
