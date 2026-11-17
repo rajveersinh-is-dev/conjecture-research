@@ -8,7 +8,7 @@ Each Round-1 objection is answered individually. Status: resolved (R) / document
 | 1R1 | Priority of t ≥ 3 comparison marginal | Accepted; contribution reframed as "strict comparison for equal-part multipartite + rate + complete small-parameter data"; never called a breakthrough | R |
 | 2R1 | Loose rate e⁴/(st) | Documented as non-sharp in remarks; sharpness is NOT claimed; a sharper exponent would require replacing e^{n/μ} slack | D |
 | 3R1 | K₃,₁₄ minimality cherry-picked | Accepted; Proposition 2 explicitly one-bit, family-local; not spun as new disproof; source credited for the counterexample itself | R |
-| 4R1 | Conjecture 4 decorative | Moved to "open questions" section of the paper, excluded from Results; growth beyond a²/2 failure at a = 8 explicitly stated; no formula conjectured | R |
+| 4R1 | Conjecture 1 decorative | Moved to "open questions" section of the paper, excluded from Results; growth beyond a²/2 failure at a = 8 explicitly stated; no formula conjectured | R |
 | 5R1 | Computer claims need trust | Two independent code paths (definition-direct vs closed form); brute force for F on small graphs; matrix-tree cross-check for τ; numpy cross-check of spectrum; CI runs the unit tests on every push; local arbitrary-precision scan shown for st ≥ 55 window | R |
 | 6R1 | (6) exponent double-count (caught) | Fixed; consistency anchors K₃ = 7, K_{2,2} = 21, K_{2,2,2} = 1835.4 all pass; proof text updated with explicit sanity checks | R |
 | 7R1 | s = 1 gap | Patched; Theorem 1 now covers s = 1 completely (K₂ = K₃ equality reproduced; K_t, t ≥ 4 strict; t ≥ 21 analytic; 4 ≤ t ≤ 20 exact) | R |
@@ -39,7 +39,7 @@ Each Round-1 objection is answered individually. Status: resolved (R) / document
   s → ∞ is an open quantitative question.
 * U3 — Complete characterization of the sign of U_μ − U_d across all graphs remains open
   (as stated by the source). This work answers one family only.
-* U4 — Conjecture 4 unbounded evidence (a ≤ 8, b ≤ 33); status: conjecture.
+* U4 — Conjecture 1 unbounded evidence (a ≤ 8, b ≤ 33); status: conjecture.
 
 ## Fresh independent objections from Round 2 (new)
 

@@ -210,7 +210,7 @@ brute force on K_{2,3}, K_{2,2,2}, K_{1,1,2}, K_{1,2,2} (experiments/tests/cross
 
 ---
 
-## Conjecture 4 (recorded, NOT proved)
+## Conjecture 1 (recorded, NOT proved)
 
 For each fixed a ≥ 3 there is a least b = B(a) such that U_d(K_{a,b}) < U_μ(K_{a,b})
 for all b ≥ B(a); moreover B(a) = 3, 5, 8, 13, 18, 25, 33 for a = 2,…,8 as observed.

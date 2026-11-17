@@ -5,7 +5,7 @@
 | Thm 1 | K(s^t) (s ≥ 1, t ≥ 2): K₂, K₃ equality; otherwise U_μ < U_d; s ≥ 2 ∧ st ≥ 55 ⇒ U_μ/U_d ≤ e⁴/(st) | **PROVED** (plus 120-pair exact boundary; s = 1 tail analytic) | High (internal) |
 | Prop 2 | In {K_{3,b}}: bound holds b ≤ 13, fails b = 14 (minimal in family); violates at 14 ≤ b ≤ 19 (exact) | **PROVED** (exact computation) | High |
 | Prop 3 | EGF enumeration formula for forests of complete multipartite graphs | **PROVED** (standard machinery; validated) | High |
-| Conj 4 | ∃ least B(a) s.t. U_d < U_μ for b ≥ B(a); values 3, 5, 8, 13, 18, 25, 33 for a = 2..8 | **CONJECTURE** (verified ≤ a = 8, b ≤ 33) | — |
+| Conj 1 | ∃ least B(a) s.t. U_d < U_μ for b ≥ B(a); values 3, 5, 8, 13, 18, 25, 33 for a = 2..8 | **CONJECTURE** (verified ≤ a = 8, b ≤ 33) | — |
 | Data | Complete exact K_{a,b} comparison table (a ≤ b ≤ 12) | **VERIFIED-EXACT** | High |
 | Data | Flip thresholds a ≤ 8 up to b = 33 | **VERIFIED-EXACT** | High |
 | (not ours) | Bencs–Csikvári conjecture δ ≥ 3 false | **REFUTED in literature** (arXiv:2611.18076); independently verified here | — |

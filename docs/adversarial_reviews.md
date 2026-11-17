@@ -21,7 +21,7 @@ Objections (severity):
    the source authors; verifying minimality in the one-parameter family is bookkeeping, not
    discovery. Our Proposition 2 adds one bit of information (b ≤ 13 hold) that the source
    did not report.
-4. **(Low–moderate) Conjecture 4 is decorative.** Recorded but unproved; the a²/2 pattern
+4. **(Low–moderate) Conjecture 1 is decorative.** Recorded but unproved; the a²/2 pattern
    already failed at a = 8. Listing B(a) values without a conjecture for their growth is
    arguably noise. It is honest (explicitly unproved) but adds no theorem.
 5. **(Methodological) Computer-assisted claims.** The 120-pair finite check is exact
@@ -48,7 +48,7 @@ Objections (severity):
     The paper's references.bib uses stable identifiers where possible.
 
 Repair requirements: (a) reword README/paper to remove any implication of a "resolution of
-the open problem"; (b) add Sage/parity note in verification report; (c) keep Conjecture 4
+the open problem"; (b) add Sage/parity note in verification report; (c) keep Conjecture 1
 explicitly marked as non-result; (d) the rate remark (2) should note non-sharpness explicitly;
 (e) acknowledge s=1 gap closed only after audit.
 
@@ -116,7 +116,7 @@ Objections:
    degree-sequence forest bound, with an effective rate for large part sizes; we also record
    the complete exact comparison for small complete bipartite graphs and verify the minimal
    violation of the Bencs–Csikvári bound in the K_{3,b} family."
-5. **(Conjecture 4)** Move out of the "results" body into a clearly-marked open questions
+5. **(Conjecture 1)** Move out of the "results" body into a clearly-marked open questions
    section; do not count it toward the contribution.
 6. **(Tables)** The K_{a,b} table is fine as an appendix with exact-regeneration instructions.
    The "a²/2 pattern" sentence must explicitly state a = 8 violates it, or be removed.
@@ -127,5 +127,5 @@ Objections:
 
 Resolution of reviews (see Round 2 in docs/adversarial_reviews.md): all Repair-required items
 are implemented: README wording, rate non-sharpness remark, s = 1 extension, CI plus local
-double checks, Conjecture 4 moved to open-questions section, abstract rewritten to "we prove"
+double checks, Conjecture 1 moved to open-questions section, abstract rewritten to "we prove"
 form, references included.

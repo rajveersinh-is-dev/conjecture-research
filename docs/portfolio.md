@@ -62,7 +62,7 @@ honest optimum under the mission's constraints.
      strictly; with a quantitative rate U_μ/U_d ≤ e⁴/(st) for st ≥ 55.
      This resolves the comparison for the *regular multipartite family*, subsuming the
      K_{s,s} display of Wu–Lu–Dong as the t = 2 case.
-  3. **Conjecture 4 (not proved):** exact comparison table for ALL complete
+  3. **Conjecture 1 (not proved):** exact comparison table for ALL complete
      bipartite K_{a,b}, 1 ≤ a ≤ b ≤ 12 (K_{5,12} → U_μ smaller), and flip thresholds for
      a ≤ 8 up to b ≤ 33 (transition from U_μ-smaller to U_d-smaller); the flip threshold
      is NOT given a closed form (a = 8 violates the apparent a²/2 pattern).

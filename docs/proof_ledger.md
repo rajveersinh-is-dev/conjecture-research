@@ -28,5 +28,5 @@ in literature (counterexample given); **DO NOT OVERCLAIM** applies to all entrie
 | (not ours) | Haemers toughness equality | RESOLVED (literature) | arXiv:2611.18193 | Li–Ku |
 
 **Nothing in this ledger is promoted to "known new theorem classically significant" claims
-outside the stated scopes.** Proposition 2's "tail" and Conjecture 4 statistics beyond a ≤ 8
+outside the stated scopes.** Proposition 2's "tail" and Conjecture 1 statistics beyond a ≤ 8
 remain open; see `docs/phase9_reconstruction.md` and `docs/research_log.md`.

@@ -52,7 +52,7 @@ bound (1+1/μ)ⁿ < e^{n/μ}. Sharper analysis would lower the numerical 55 but 
 * K_{3,3,3}: 0.5666 ✓ ; K_{4,4,4}: 0.4414 ✓
 * K_{2,2}: 0.9524 ✓ ; K₃: 1.0000 (equality) ✓ ; K₂: 1.0000 ✓ ; K₄: 0.9286 ✓
 * K_{2,3}: 1.2604 (U_d smaller — UNequal parts, outside Theorem 1) ✓ consistent with
-  Conjecture 4 (flip at b = 3 = B(2)).
+  Conjecture 1 (flip at b = 3 = B(2)).
 
 No circular dependencies found; no hidden reliance on the conjecture being tested;
 implementation matches formulas on both paths.

@@ -76,7 +76,7 @@ with equality iff $G\cong K_2$ or $G\cong K_3$.
 
 Wu et al. disproved the Bencs--Csikv\'ari conjecture $F(G)\le \prod_i d_i$ for
 minimum degree $\delta\ge 3$: $F(K_{3,14})=13\,186\,891\,776 > 14^3\cdot 3^{14}=13\,124\,466\,936$
-(this value is reproduced here independently, see Section~\ref{sec:prop2}).
+(this value is reproduced here independently, see Section~\ref{sec:table}).
 They asked (their Section~5, ``Further discussion'') to \emph{``characterize graph classes in terms of
 the relative sizes of these two upper bounds.''} This problem remains open in general.
 We answer it for the family of complete multipartite graphs with equal part sizes.
@@ -257,6 +257,28 @@ arithmetic; script `experiments/src/`.}
 \label{fig:tables}
 \end{figure}
 
+\section{Enumeration formulas}
+
+\begin{proposition}\label{prop:egf}
+For every complete multipartite graph $K(n_1,\dots,n_t)$,
+\[
+F\bigl(K(n_1,\dots,n_t)\bigr)
+=\Bigl(\prod_{i=1}^t n_i!\Bigr)\;[{\textstyle\prod_i x_i^{n_i}}]\;
+\exp\Bigl(\sum_{c\ge 0,\,c\neq 0} a(c)\,\frac{x^c}{\prod_i c_i!}\Bigr),
+\]
+where, with $N=\sum_i c_i$ and $c'$ the nonempty-part restriction of $c$ of size $t'$,
+$a(c)=1$ if $N=1$; $a(c)=N^{t'-2}\prod_{i:c_i>0}(N-c_i)^{c_i-1}$ if $t'\ge 2$;
+$a(c)=0$ if $t'=1<N$.
+\end{proposition}
+\begin{proof}
+Spanning forests are sets of vertex-disjoint trees; trees on type-$c$ vertex sets in
+$K(c')$ are counted by the complete multipartite Cayley formula~\cite{kelmanschelnokov1974,moon1970};
+the exponential formula for labeled classes (EGF of sets of trees $=e^{\text{EGF of trees}}$;
+Stanley, EC2 \S 5.2) yields the identity. Cross-validated against brute-force enumeration
+($K_{2,3}$: 54; $K_{2,2,2}$: 1083; $K_{1,1,2}$: 24; $K_{1,2,2}$: 134) and against direct
+enumeration in two code paths.
+\end{proof}
+
 \section{The complete bipartite table and counterexample analysis}
 \label{sec:table}
 
@@ -280,28 +302,6 @@ Note: this is minimality within the one-parameter family only; the source paper'
 ($F(K_{y_1,y_2})/(y_2^{y_1}y_1^{y_2})\to\infty$ for fixed $y_1\ge 3$) shows the violation
 persists for large $b$; nothing beyond family-minimality is claimed (e.g. for $b=15$:
 $59\,458\,453\,504 > 48\,427\,561\,125$, and the ratio $\approx 2.90$ at $b=19$).
-\end{proof}
-
-\section{Enumeration formulas}
-
-\begin{proposition}\label{prop:egf}
-For every complete multipartite graph $K(n_1,\dots,n_t)$,
-\[
-F\bigl(K(n_1,\dots,n_t)\bigr)
-=\Bigl(\prod_{i=1}^t n_i!\Bigr)\;[{\textstyle\prod_i x_i^{n_i}}]\;
-\exp\Bigl(\sum_{c\ge 0,\,c\neq 0} a(c)\,\frac{x^c}{\prod_i c_i!}\Bigr),
-\]
-where, with $N=\sum_i c_i$ and $c'$ the nonempty-part restriction of $c$ of size $t'$,
-$a(c)=1$ if $N=1$; $a(c)=N^{t'-2}\prod_{i:c_i>0}(N-c_i)^{c_i-1}$ if $t'\ge 2$;
-$a(c)=0$ if $t'=1<N$.
-\end{proposition}
-\begin{proof}
-Spanning forests are sets of vertex-disjoint trees; trees on type-$c$ vertex sets in
-$K(c')$ are counted by the complete multipartite Cayley formula~\cite{kelmanschelnokov1974,moon1970};
-the exponential formula for labeled classes (EGF of sets of trees $=e^{\text{EGF of trees}}$;
-Stanley, EC2 \S 5.2) yields the identity. Cross-validated against brute-force enumeration
-($K_{2,3}$: 54; $K_{2,2,2}$: 1083; $K_{1,1,2}$: 24; $K_{1,2,2}$: 134) and against direct
-enumeration in two code paths.
 \end{proof}
 
 The formula underlies Proposition~\ref{prop:min}; as such it is a tool, not a headline

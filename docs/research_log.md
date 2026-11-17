@@ -45,7 +45,7 @@ give 21). Second bug: multipartite Cayley tree count applied with t = total part
 * Theorem 1: fully proved (see `proofs/theorem_1.md`). Finite exact verification covers
   st ≤ 54 (120 pairs); analytic tail argument for st ≥ 55; quantitative corollary
   U_μ/U_d ≤ e⁴/(st).
-* Conjecture 4: OPEN (labeled conjecture). Evidence table computed to b = 33, a ≤ 8.
+* Conjecture 1: OPEN (labeled conjecture). Evidence table computed to b = 33, a ≤ 8.
 
 ## Phase 7 — Counterexample / computation (done)
 * F(K_{3,b}), b = 3..19, exact integers; K_{3,14} minimal violation point verified (b ≤ 13 ok).
