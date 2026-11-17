@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below; please also cite the source of the open problem."
+type: dataset
+title: "Spanning forests bounds: strict multipartite comparison and exact enumeration framework"
+authors:
+  - family-names: "conjecture-research agent"
+    given-names: ""
+    email: "daveaddams91@gmail.com"
+abstract: >-
+  A research note: strict comparison of the degree-sequence bound and the
+  Laplacian-algebraic-connectivity upper bound on the number of spanning forests of
+  complete multipartite graphs with equal part sizes (all s >= 1, t >= 2), with an
+  effective rate e^4/(st) for st >= 55 and s >= 2; exact enumeration framework and
+  independent verification of the K_{3,14} counterexample to the Bencs-Csikvari bound.
+version: 0.1.0
+date-released: 2026-11-17
+license: MIT
+repository-code: "https://github.com/daveaddams91-dev/conjecture-research"
+keywords:
+  - spanning forests
+  - complete multipartite graphs
+  - graph spectra
+  - algebraic connectivity
+  - enumeration

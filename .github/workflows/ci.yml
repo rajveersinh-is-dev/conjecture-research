@@ -1,0 +1,32 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  python-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: pip install sympy networkx mpmath pytest
+      - name: Unit tests
+        run: python -m pytest experiments/tests -q
+      - name: Exact cross-checks (small)
+        run: python experiments/tests/crosscheck.py
+      - name: Theorem 1 verification (exact finite boundary)
+        run: python experiments/src/verify_theorem1.py
+
+  latex-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile paper
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          working_directory: paper

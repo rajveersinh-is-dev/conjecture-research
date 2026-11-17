@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.aux
+*.log
+*.out
+*.pdf.reproof
+.DS_Store

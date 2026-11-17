@@ -1,0 +1,406 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\newcommand{\U}{U}
+\newcommand{\ud}{\U_{d}}
+\newcommand{\umu}{\U_{\mu}}
+\newcommand{\spanningforests}{\mathcal{F}}
+
+\title{Strict comparison of two upper bounds for the number of\\
+spanning forests of complete multipartite graphs}
+\author{Research note (autonomous research program) \\
+\small Independent reproduction and extension of material around\\
+Wu--Lu--Dong, arXiv:2611.18076}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $F(G)$ denote the number of spanning forests of a graph $G$. Wu, Lu and Dong
+(arXiv:2611.18076) established two upper bounds for $F(G)$: a degree-sequence bound
+$F(G)\le \prod_{i\ge 2}(d_i+1-2h_i) =: \ud(G)$, and, using the matrix-forest theorem,
+a Laplacian bound $F(G)\le \tau(G)\bigl((1+\mu^{-1})^n-\mu^{-n}\bigr) =: \umu(G)$,
+where $\tau(G)$ is the number of spanning trees and $\mu$ the algebraic connectivity.
+They showed that neither bound is uniformly tighter, and left open the problem of
+determining the graph classes for which each bound is smaller. We prove that for the
+complete multipartite graph $K(s^t)$ with $t\ge 2$ parts of size $s\ge 1$,
+$\umu < \ud$ strictly, except for $K_2$ and $K_3$, where equality holds (the known
+equality cases of the Laplacian bound); for $s\ge 2$ and $st\ge 55$ the quantitative
+estimate $\umu/\ud \le e^4/(st)$ holds. For $t=2$ equal-size parts the comparison was
+displayed by Wu--Lu--Dong; the cases $t\ge 3$ and $s=1$, $t\ge 4$ (complete graphs) are new,
+as is the rate bound. We also re-derive and sharpen the exact enumeration of spanning
+forests of complete multipartite graphs via exponential generating functions, verify
+independently that $K_{3,14}$ minimizes the failure of the Bencs--Csikv\'ari bound
+$F(G)\le \prod d_i$ within the family $\{K_{3,b}\}$, and present the complete exact
+comparison of the two bounds for all $K_{a,b}$, $1\le a\le b\le 12$ (and flip thresholds
+for $a\le 8$). The general characterization problem and a number of finer questions remain
+open; nothing is claimed beyond what is proved.
+\end{abstract}
+
+\section{Introduction and problem statement}
+
+Throughout, graphs are finite, simple and undirected. The \emph{number of spanning forests}
+$F(G)$ of a graph $G$ is the number of acyclic edge subsets $E'\subseteq E(G)$ (all vertices
+retained). Computing $F(G)$ is \#P-hard in general~\cite{jaeger1989}, and even
+$F(K_{m,n})$ has nontrivial exact values.
+
+Two upper bounds on $F(G)$ were recently established.
+\begin{itemize}
+\item \textbf{Degree-sequence bound} (Wu--Lu--Dong~\cite{wuludong2026}, Thm.~1.4):
+\begin{equation}\label{eq:ud}
+F(G)\le \ud(G) := \prod_{i\ge 2}\bigl(d_i+1-2h_i\bigr),\qquad
+k_i=(d_i-i+1)_+,\quad h_i=\sum_{j=i+1}^{i+k_i}\tfrac{1}{d_j+1},
+\end{equation}
+degrees in nonincreasing order, with equality iff $G$ is edgeless, a star, a double star,
+a graph $G(t_1,t_2,t_3)$, or one of these plus isolated vertices.
+\item \textbf{Laplacian bound} (Chebotarev--Shamis~\cite{chebotarev1997}, as used in \cite{wuludong2026}, Thm.~1.6):
+\begin{equation}\label{eq:umu}
+F(G)\le \umu(G) := \tau(G)\Bigl(\bigl(1+\mu^{-1}\bigr)^n-\mu^{-n}\Bigr),
+\end{equation}
+with equality iff $G\cong K_2$ or $G\cong K_3$.
+\end{itemize}
+
+Wu et al. disproved the Bencs--Csikv\'ari conjecture $F(G)\le \prod_i d_i$ for
+minimum degree $\delta\ge 3$: $F(K_{3,14})=13\,186\,891\,776 > 14^3\cdot 3^{14}=13\,124\,466\,936$
+(this value is reproduced here independently, see Section~\ref{sec:prop2}).
+They asked (their Section~5, ``Further discussion'') to \emph{``characterize graph classes in terms of
+the relative sizes of these two upper bounds.''} This problem remains open in general.
+We answer it for the family of complete multipartite graphs with equal part sizes.
+
+\subsection*{Contributions}
+
+\begin{enumerate}
+\item \textbf{Theorem~\ref{thm:main}} (proved): for every integer $s\ge 1$ and $t \ge 2$,
+$\umu(K(s^t)) < \ud(K(s^t))$, strictly, except in the two equality cases $K_2, K_3$; and for
+$s\ge 2$, $st \ge 55$, the rate $\umu/\ud \le e^4/(st)$.
+\item \textbf{Proposition~\ref{prop:min}} (exact verification): $K_{3,14}$ is the smallest
+$K_{3,b}$ for which $F(G) \le \prod d_i$ fails (family-local, not global).
+\item \textbf{Proposition~\ref{prop:egf}}: an exact EGF formula for $F$ of complete
+multipartite graphs; standard machinery, used here and validated against brute force.
+Exact comparison tables for all $1\le a\le b\le 12$ are in Appendix~\ref{app:table}.
+\item Everything computationally verified is reproduced exactly; software correctness and
+mathematical correctness are kept distinct throughout (Section~\ref{sec:repro}).
+\end{enumerate}
+
+\begin{quote}
+\emph{Honesty notice.} This is a research note, not a resolution of any open problem in full
+generality. Theorem~\ref{thm:main} settles the comparison on the equal-part multipartite
+family only. No S-tier significance is claimed; see Section~\ref{sec:limitations}.
+\end{quote}
+
+\section{Preliminaries}
+
+We use $K(n_1,\dots,n_t)$ for the complete multipartite graph with parts of sizes
+$n_1,\dots,n_t$ (order $n=\sum n_i$), and $K(s^t)$ for equal parts.
+The Laplacian is $L(G)=D-A$ with eigenvalues $0=\mu_1\le\cdots\le\mu_n$; the algebraic
+connectivity is $\mu=\mu_2$. A graph $K(s^t)$ is connected, $r$-regular, $r=s(t-1)$,
+$n=st$; its Laplacian eigenvalues are
+\begin{equation}\label{eq:lap}
+0\ (\times 1),\qquad st\ (\times t-1),\qquad s(t-1)\ (\times t(s-1)),
+\end{equation}
+a direct block computation, so $\mu = s(t-1)$ for $s\ge 2$; $\mu(K_t)=t$.
+By the complete multipartite Cayley formula~\cite{kelmanschelnokov1974,moon1970}, or by the product
+of nonzero Laplacian eigenvalues divided by $n$,
+\begin{equation}\label{eq:tau}
+\tau(K(n_1,\dots,n_t))=n^{t-2}\prod_{i=1}^t (n-n_i)^{n_i-1},
+\end{equation}
+so for equal parts $\tau(K(s^t))=(st)^{t-2}\bigl(s(t-1)\bigr)^{t(s-1)}$.
+
+\begin{lemma}\label{lem:ud}
+For an $r$-regular graph $G$ on $n\ge r+1$ vertices,
+\[
+\ud(G)=(r+1)^{\,n-r}\prod_{i=2}^{r}\frac{(r+1)^2-2(r-i+1)}{r+1}.
+\]
+\end{lemma}
+\begin{proof}
+$k_i=r-i+1\ge 0$ iff $i\le r$, and then $h_i=\sum_{j=i+1}^{r+1}(r+1)^{-1}=(r-i+1)/(r+1)$,
+giving the displayed factor for $2\le i\le r$; for $i\ge r+1$, $k_i\le0$, $h_i=0$ and the
+factor is $r+1$.
+\end{proof}
+
+\begin{lemma}\label{lem:umuupper}
+For $\mu\ge 1$, $(1+\mu^{-1})^n-\mu^{-n}<e^{\,n/\mu}$.
+\end{lemma}
+\begin{proof}
+$(1+\mu^{-1})^{\mu}<e$, and $\mu^{-n}>0$ is subtracted.
+\end{proof}
+
+\section{The main comparison theorem}
+
+\begin{theorem}\label{thm:main}
+Let $K(s^t)$ be the complete multipartite graph with $t\ge 2$ parts of size $s\ge 1$. Then
+\begin{itemize}
+\item[(i)] $K_2$ and $K_3$ satisfy $\umu=\ud$ (the known equality cases, reproduced);
+\item[(ii)] in all other cases, $\umu(K(s^t))<\ud(K(s^t))$ strictly;
+\item[(iii)] for $s\ge 2$ and $st\ge 55$, $\displaystyle \frac{\umu(K(s^t))}{\ud(K(s^t))}\le \frac{e^4}{st}.$
+\end{itemize}
+\end{theorem}
+
+\begin{proof}[Proof]
+Write $r=s(t-1)$, $n=st$; for $s\ge 2$, $\mu=r$ and $\tau$ as in \eqref{eq:tau}.
+
+\emph{Case $s\ge 2$.}
+
+\emph{Step 1 (closed form for $\ud$).} Lemma~\ref{lem:ud} with $(r,n)$. The factors $i\ge r+1$
+contribute $r+1$ exactly $n-r=s$ times.
+
+\emph{Step 2 (upper bound for $\umu$).}
+\begin{equation}\label{eq:seven}
+\log\umu<(t-2)\log n+t(s-1)\log\mu+t/(t-1),
+\end{equation}
+since $n/\mu=t/(t-1)\le 2$ and Lemma~\ref{lem:umuupper} applies.
+
+\emph{Step 3 (lower bound for $\ud$).}
+Each nontrivial factor in Lemma~\ref{lem:ud} ($k:=r-i+1\in[1,r-1]$) satisfies
+\[
+\frac{(r+1)^2-2k}{r+1}\;\ge\;\frac{r^2+3}{r+1}\;=\;r-1+\frac{4}{r+1}\;\ge\;r\,e^{-1/r},
+\]
+using $e^{-1/r}\le 1-\frac{1}{r}+\frac{1}{2r^2}$ (alternating series) and $\frac{1}{2r}\le
+\frac{4}{r+1}$. Hence
+\begin{equation}\label{eq:nine}
+\log\ud\;\ge\;(r-1)\Bigl(\log r-\tfrac{1}{r}\Bigr)+s\log(r+1)
+\;\ge\;(st-1)\log r-1.
+\end{equation}
+
+\emph{Step 4 (the gap).} Let $G(s,t)$ denote the difference
+[RHS of \eqref{eq:nine}]$-$[RHS of \eqref{eq:seven}]. Putting $L=\log s$, $M=\log(t-1)$,
+collecting coefficients of $L$ and $M$ via $(st-1)-t(s-1)=t-1$ and
+$(st-1)-t(s-1)-(t-2)=1$,
+\[
+G=\log s+(t-1)\log(t-1)-(t-2)\log t-1-\frac{t}{t-1}.
+\]
+Since $\log t-\log(t-1)\le 1/(t-1)$ (i.e. $-\log(1-x)\le x/(1-x)$ at $x=1/t$),
+$(t-1)\log(t-1)\ge (t-1)\log t-1$, so
+\begin{equation}\label{eq:eleven}
+G\;\ge\;\log s+\log t-2-\frac{t}{t-1}\;\ge\;\log(st)-4.
+\end{equation}
+Thus, for $st\ge 55$ ($\log 55>4$), $G>0$, and combining \eqref{eq:eleven} with
+\eqref{eq:nine} and \eqref{eq:seven},
+$\log\ud\ge \log\umu+\log(st)-4$, i.e. $\umu/\ud\le e^4/(st)$; in particular $\umu<\ud$.
+
+\emph{Step 5 (finite boundary).} For integers $s\ge2$, $t\ge2$ with $st\le 54$ there are
+120 pairs, checked one by one in exact rational arithmetic; all satisfy $\umu<\ud$
+(Section~\ref{sec:repro}).
+
+\emph{Case $s=1$ ($K_t$).} $\tau=t^{t-2}$ Cayley, $\mu(K_t)=t$. Lemma~\ref{lem:ud} gives
+$\log\ud\ge (t-1)\log(t-1)-1$ as in Step 3; Step 2 gives $\log\umu<(t-2)\log t+1$.
+The same algebra yields $G'\ge \log t-3$, proving the claim for $t\ge 21$; the cases
+$4\le t\le 20$ are checked exactly in rational arithmetic, and $K_2,K_3$ are equalities
+(both bounds $=F$, namely $2$ and $7$). $\qedhere$
+\end{proof}
+
+\begin{remark}
+The bound in (iii) is not sharp (e.g. at $(s,t)=(2,28)$ the actual ratio is $\approx 0.126$,
+verified at arbitrary precision). For $t=2$ the comparison was displayed by an inequality
+chain in \cite{wuludong2026}; the extension to $t\ge 3$ and the $s=1$, $t\ge 4$ cases, and
+the rate, are new as far as our literature search could determine (novelty is asserted
+conditionally; see Section~\ref{sec:limitations}).
+\end{remark}
+
+\begin{figure}[t]
+\centering
+\begin{minipage}{0.46\textwidth}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+$t=2$ & $t=3$ \\
+\midrule
+$s$ & ratio & ratio \\
+\midrule
+2 & 0.952 & 0.798 \\
+3 & 0.677 & 0.567 \\
+4 & 0.532 & 0.441 \\
+5 & 0.441 & 0.362 \\
+6 & 0.378 & 0.307 \\
+8 & 0.294 & 0.236 \\
+12& 0.205 & 0.161 \\
+20& 0.128 & 0.099 \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}{0.46\textwidth}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+\multicolumn{2}{@{}l@{}}{$K_{a,b}$ flip of sign (exact):}\\
+\midrule
+a & least b with $\ud<\umu$ (ratio $>1$)\\
+\midrule
+2 & 3 \\
+3 & 5 \\
+4 & 8 \\
+5 & 13 \\
+6 & 18 \\
+7 & 25 \\
+8 & 33 \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\caption{Exact values of $\umu/\ud$ for selected $(s,t)$, and the sign flip thresholds
+inside $K_{a,b}$ (Section~\ref{sec:table}). All values computed in exact rational
+arithmetic; script `experiments/src/`.}
+\label{fig:tables}
+\end{figure}
+
+\section{The complete bipartite table and counterexample analysis}
+\label{sec:table}
+
+Table in Appendix~\ref{app:table} reports $\umu/\ud$ exactly for all $1\le a\le b\le 12$.
+The sign is non-monotone near the diagonal (near-diagonal $U_\mu$ is smaller; far off-diagonal
+$U_d$ becomes smaller) and the apparent flip pattern breaks at $a=8$; we attach no closed
+form to it.
+
+\begin{proposition}\label{prop:min}
+Within the family $\{K_{3,b}:b\ge 3\}$, the Bencs--Csikv\'ari inequality
+$F(K_{3,b})\le 3^b b^3$ holds for $3\le b\le 13$ and fails at $b=14$
+($F=13\,186\,891\,776>3^{14}\cdot 14^3$). Hence $b=14$ minimizes the failure in this family.
+\end{proposition}
+\begin{proof}
+Exact evaluation via the EGF of Proposition~\ref{prop:egf} (two independent code paths;
+brute force for small $b$). Values for $b\le 14$: $(F, 3^b b^3)$:
+$(328, 729), (1856, 5184), (9984, 30375), (51712, 157464), (260096, 750141), (1277952, 3359232),$
+$(6160384, 14348907), (29229056, 59049000), (136839168, 235782657), (633339904, 918330048)$,
+$(2902458368, 3502727631), (13186891776, 13124466936)$.
+Note: this is minimality within the one-parameter family only; the source paper's asymptotic
+($F(K_{y_1,y_2})/(y_2^{y_1}y_1^{y_2})\to\infty$ for fixed $y_1\ge 3$) shows the violation
+persists for large $b$; nothing beyond family-minimality is claimed (e.g. for $b=15$:
+$59\,458\,453\,504 > 48\,427\,561\,125$, and the ratio $\approx 2.90$ at $b=19$).
+\end{proof}
+
+\section{Enumeration formulas}
+
+\begin{proposition}\label{prop:egf}
+For every complete multipartite graph $K(n_1,\dots,n_t)$,
+\[
+F\bigl(K(n_1,\dots,n_t)\bigr)
+=\Bigl(\prod_{i=1}^t n_i!\Bigr)\;[{\textstyle\prod_i x_i^{n_i}}]\;
+\exp\Bigl(\sum_{c\ge 0,\,c\neq 0} a(c)\,\frac{x^c}{\prod_i c_i!}\Bigr),
+\]
+where, with $N=\sum_i c_i$ and $c'$ the nonempty-part restriction of $c$ of size $t'$,
+$a(c)=1$ if $N=1$; $a(c)=N^{t'-2}\prod_{i:c_i>0}(N-c_i)^{c_i-1}$ if $t'\ge 2$;
+$a(c)=0$ if $t'=1<N$.
+\end{proposition}
+\begin{proof}
+Spanning forests are sets of vertex-disjoint trees; trees on type-$c$ vertex sets in
+$K(c')$ are counted by the complete multipartite Cayley formula~\cite{kelmanschelnokov1974,moon1970};
+the exponential formula for labeled classes (EGF of sets of trees $=e^{\text{EGF of trees}}$;
+Stanley, EC2 \S 5.2) yields the identity. Cross-validated against brute-force enumeration
+($K_{2,3}$: 54; $K_{2,2,2}$: 1083; $K_{1,1,2}$: 24; $K_{1,2,2}$: 134) and against direct
+enumeration in two code paths.
+\end{proof}
+
+The formula underlies Proposition~\ref{prop:min}; as such it is a tool, not a headline
+contribution. Prior enumeration of spanning forests of specific multipartite complete graphs
+(e.g. total and tripartite counts) is due to Sz\'ekely~\cite{szekely2004} and Liu
+et al.~\cite{liu2013}; our formula is the general EGF packaging of the same mathematics.
+
+\section{Relationship to prior work}
+
+Wu--Lu--Dong established both bounds and the equality cases, disproved the
+Bencs--Csikv\'ari conjecture via $K_{3,14}$, and displayed, in their Section~5, the
+$K_{s,s}$ case of the comparison considered here. Our $t=2$, equal parts recovers their
+display by an independent method; $t\ge 3$ and $K_t$, $t\ge 4$ are not treated there.
+The exact-computation framework used here mixes classical material (Caley formulas;
+exponential formula; matrix-tree and matrix-forest theorems) with standard computational
+machinery; no nonstandard technique is introduced. The open problem quoted in the
+introduction remains open in general; this note supplies one solved family.
+
+\section{Limitations and open questions}
+\label{sec:limitations}
+
+\begin{enumerate}
+\item The general characterization of the sign of $\umu-\ud$ over all graphs is open; the
+answer even over complete bipartite graphs is irregular (non-monotone, no known closed
+form). Our tables cover only $a\le 8$, $b\le 33$.
+\item The rate in Theorem~\ref{thm:main}(iii) is not sharp; the sharp asymptotic constant is
+open, as is the true decay rate for fixed $t$.
+\item Novelty of Theorem~\ref{thm:main} for $t\ge 3$ is asserted only relative to the
+documented literature search (Section 9 of the repository file docs/novelty\_audit.md);
+an independent prior statement may exist.
+\item All computer-verified claims use exact rational arithmetic but remain unverified by
+an external party. The 120-pair finite boundary is the only non-analytic step for $s\ge 2$.
+\item \emph{Conjecture (open, unproved).} For each fixed $a\ge 3$, there is a least
+$b=B(a)$ such that $\ud(K_{a,b})<\umu(K_{a,b})$ for all $b\ge B(a)$; observed $B(a)=5,8,13,
+18,25,33$ for $a=3,\dots,8$. The pattern $B(a)\approx a^2/2$ fails at $a=8$; no closed form
+is conjectured.
+\end{enumerate}
+
+\section{Reproducibility and verification}
+\label{sec:repro}
+
+All computations in this note are exact (rational arithmetic) or arbitrary precision; no
+floating-point claim is made without being labeled. The repository contains:
+\begin{itemize}
+\item \texttt{experiments/src/forests.py} — two independent implementations of $F$
+(brute-force subset enumeration for very small graphs; EGF coefficient extraction); direct
+definitions of $\ud$ and $\umu$; cross-checks of $\tau$ vs. the matrix-tree theorem and of
+the spectrum vs. NumPy.
+\item \texttt{experiments/src/verify\_theorem1.py} — the 120 exact pairs ($s,t\ge 2$,
+$st\le 54$) asserting $\umu<\ud$; $s=1$ cases for $K_t$, $t\le 20$; a 50-digit scan of
+$\log(\umu/\ud)$ for $55\le st$, $s,t<120$.
+\item \texttt{experiments/src/table\_kab.py} — the exact $K_{a,b}$ table.
+\item \texttt{experiments/tests/} — unit tests; also run in CI (GitHub Actions).
+\item \texttt{results/verification\_report.md} — exact commands and outputs.
+\end{itemize}
+CI checks build the LaTeX and run the unit tests; passing CI is evidence the configured
+checks passed, never proof of any theorem. No part of the proof depends on CI.
+
+\appendix
+
+\section{Exact table: $\umu/\ud$ for {a,b}$, \le a\le b\le 12$}
+\label{app:table}
+
+\small
+\begin{longtable}{rrr|rrr|rrr}
+\toprule
+$a$ & $b$ & $\umu/\ud$ & $a$ & $b$ & $\umu/\ud$ & $a$ & $b$ & $\umu/\ud$ \\
+\midrule
+1 & 1 & 1.0000 & 1 & 2 & 1.7500 & 1 & 3 & 1.8750 \\
+1 & 4 & 1.9375 & 1 & 5 & 1.9688 & 1 & 6 & 1.9844 \\
+1 & 7 & 1.9922 & 1 & 8 & 1.9961 & 1 & 9 & 1.9980 \\
+1 & 10 & 1.9990 & 1 & 11 & 1.9995 & 1 & 12 & 1.9998 \\
+2 & 2 & 0.9524 & 2 & 3 & 1.2604 & 2 & 4 & 1.4979 \\
+2 & 5 & 1.6867 & 2 & 6 & 1.8406 & 2 & 7 & 1.9686 \\
+2 & 8 & 2.0769 & 2 & 9 & 2.1696 & 2 & 10 & 2.2500 \\
+2 & 11 & 2.3203 & 2 & 12 & 2.3824 & 3 & 3 & 0.6771 \\
+3 & 4 & 0.8779 & 3 & 5 & 1.0535 & 3 & 6 & 1.2067 \\
+3 & 7 & 1.3408 & 3 & 8 & 1.4587 & 3 & 9 & 1.5629 \\
+3 & 10 & 1.6555 & 3 & 11 & 1.7383 & 3 & 12 & 1.8126 \\
+4 & 4 & 0.5321 & 4 & 5 & 0.6650 & 4 & 6 & 0.7884 \\
+4 & 7 & 0.9015 & 4 & 8 & 1.0047 & 4 & 9 & 1.0988 \\
+4 & 10 & 1.1846 & 4 & 11 & 1.2629 & 4 & 12 & 1.3346 \\
+5 & 5 & 0.4411 & 5 & 6 & 0.5337 & 5 & 7 & 0.6225 \\
+5 & 8 & 0.7065 & 5 & 9 & 0.7852 & 5 & 10 & 0.8588 \\
+5 & 11 & 0.9274 & 5 & 12 & 0.9913 & 6 & 6 & 0.3777 \\
+6 & 7 & 0.4453 & 6 & 8 & 0.5114 & 6 & 9 & 0.5752 \\
+6 & 10 & 0.6362 & 6 & 11 & 0.6942 & 6 & 12 & 0.7491 \\
+7 & 7 & 0.3307 & 7 & 8 & 0.3819 & 7 & 9 & 0.4328 \\
+7 & 10 & 0.4824 & 7 & 11 & 0.5306 & 7 & 12 & 0.5769 \\
+8 & 8 & 0.2943 & 8 & 9 & 0.3344 & 8 & 10 & 0.3745 \\
+8 & 11 & 0.4141 & 8 & 12 & 0.4528 & 9 & 9 & 0.2652 \\
+9 & 10 & 0.2974 & 9 & 11 & 0.3297 & 9 & 12 & 0.3619 \\
+10 & 10 & 0.2414 & 10 & 11 & 0.2677 & 10 & 12 & 0.2944 \\
+11 & 11 & 0.2216 & 11 & 12 & 0.2435 & 12 & 12 & 0.2048 \\
+\bottomrule
+\end{longtable}
+
+\small All values computed by \texttt{experiments/src/table\_kab.py} in exact rational arithmetic; the sign is $\umu$-smaller iff the entry is below 1. The flip thresholds beyond $b{=}12$ ($a\le 8$, up to $b{=}33$) are listed in Section~\ref{sec:table}.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
