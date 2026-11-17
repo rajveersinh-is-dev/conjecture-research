@@ -13,7 +13,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install dependencies
-        run: pip install sympy networkx mpmath pytest
+        run: pip install sympy networkx numpy scipy mpmath pytest
       - name: Unit tests
         run: python -m pytest experiments/tests -q
       - name: Exact cross-checks (small)
