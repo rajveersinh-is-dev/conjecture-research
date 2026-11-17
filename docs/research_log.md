@@ -86,9 +86,11 @@ Quantitative rate included. No overreaching generalization attempted.
 ## Phase 13 — Final manuscript (done)
 `paper/main.tex` (+ auto-generated table appendix). PDF to be produced by CI.
 
-## Phase 14 — Final release audit (pending at this log update)
-See results/verification_report.md, docs/adversarial_reviews2.md,
-and results/theorem_status.md (S-tier verdict: NO).
+## Phase 14 — Final release audit
+CI is green on `main` (python-checks: all tests pass; latex-build: 7-page PDF built and
+uploaded as artifact `paper-pdf`). Remote HEAD = local HEAD. PDF artifact downloaded and
+verified (no broken references; Theorem 1/Proposition 1/Proposition 2 numbering
+consistent). S-tier verdict: NO (see results/theorem_status.md). Final commit: 8e09a97.
 
 ## Known remaining uncertainties
 * Whether the sign flip in K_{a,b} has a closed form (not claimed either way).

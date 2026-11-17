@@ -27,10 +27,9 @@ Each Round-1 objection is answered individually. Status: resolved (R) / document
 | 3R3 | abstract framing | Abstract rewritten to state Theorem 1, its hypotheses, and the advance; no name of the "open problem" oversold | R |
 | 4R3 | compare fairly to source | §relationship-to-prior-work added; equal-part K_{s,s} display credited to Wu–Lu–Dong; t ≥ 3 strict comparison + rate is the delta | R |
 | 5R3 | tables in appendix | Exact table with regeneration command included | R |
-| 6R3 | length | Paper ~9–11 pages; no artificial padding | R |
+| 6R3 | length | Paper is 7 pages; no padding; PDF builds in CI and is uploaded as artifact `paper-pdf` | R |
 | 7R3 | references | All cited works verified to exist (arXiv IDs with stable URLs; journal details where known) | R |
 | 8R3 | K₄…K₂₀ exact check citation | The verification output is included in the repo (results/verification_report.md) | R |
-
 ## Residual / explicitly unresolved
 
 * U1 — No EXTERNAL independent verification has been performed. Simulated personas ≠ real
