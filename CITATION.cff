@@ -15,7 +15,7 @@ abstract: >-
 version: 0.1.0
 date-released: 2026-11-17
 license: MIT
-repository-code: "https://github.com/daveaddams91-dev/conjecture-research"
+repository-code: "https://github.com/rajveersinh-is-dev/conjecture-research"
 keywords:
   - spanning forests
   - complete multipartite graphs
